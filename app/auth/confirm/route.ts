@@ -7,7 +7,7 @@ export async function GET(req: NextRequest) {
   const type = req.nextUrl.searchParams.get('type') as any
   let ok = false
   if (token_hash && type) {
-    const supabase = serverClient()
+    const supabase = await serverClient()
     const { error } = await supabase.auth.verifyOtp({ type, token_hash })
     ok = !error
     if (ok && type === 'recovery') return NextResponse.redirect(new URL('/reset', req.url))
